@@ -1,5 +1,7 @@
 # AmendReplay
 
+[Try the live demo](https://2024csf011-web.github.io/AmendReplay/) · Compare a request with its negation in your browser. No installation required.
+
 **Does a recorded action still match the customer’s latest approval?**
 
 A customer confirms two items, changes the order to one, and confirms again. A shipment recorded against the first approval gets flagged as `OLD_REVISION`. AmendReplay replays the sequence to show where the details diverged.

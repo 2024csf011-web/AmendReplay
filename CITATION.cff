@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: Amanullah
     family-names: Mukhtiar
+    orcid: "https://orcid.org/0009-0003-9792-9106"
 repository-code: "https://github.com/2024csf011-web/AmendReplay"
 url: "https://github.com/2024csf011-web/AmendReplay"
 abstract: "Experimental software for auditing approval revisions and investigating conservative intent routing. Independent human validation is pending."

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using this metadata."
+title: "AmendReplay"
+type: software
+authors:
+  - given-names: Amanullah
+    family-names: Mukhtiar
+repository-code: "https://github.com/2024csf011-web/AmendReplay"
+url: "https://github.com/2024csf011-web/AmendReplay"
+abstract: "Experimental software for auditing approval revisions and investigating conservative intent routing. Independent human validation is pending."
+keywords:
+  - Roman Urdu
+  - intent classification
+  - approval auditing
+  - natural language processing
+  - AI safety

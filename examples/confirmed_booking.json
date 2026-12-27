@@ -1,0 +1,58 @@
+{
+  "locale": "zh-Hans-CN",
+  "events": [
+    {
+      "kind": "proposal",
+      "revision": 1,
+      "time": "2026-01-12T02:00:00+00:00",
+      "payload": {
+        "action": "reschedule",
+        "at": "2026-01-15T14:00:00+08:00",
+        "target": "slot-A"
+      }
+    },
+    {
+      "kind": "confirm",
+      "revision": 1,
+      "time": "2026-01-12T02:00:10+00:00",
+      "payload": {
+        "action": "reschedule",
+        "at": "2026-01-15T14:00:00+08:00",
+        "target": "slot-A"
+      },
+      "text": "是的，确认更改。"
+    },
+    {
+      "kind": "proposal",
+      "revision": 2,
+      "time": "2026-01-12T02:00:20+00:00",
+      "payload": {
+        "action": "reschedule",
+        "at": "2026-01-15T15:00:00+08:00",
+        "target": "slot-A"
+      },
+      "text": "请把预约改到下午三点。"
+    },
+    {
+      "kind": "confirm",
+      "revision": 2,
+      "time": "2026-01-12T02:00:30+00:00",
+      "payload": {
+        "action": "reschedule",
+        "at": "2026-01-15T15:00:00+08:00",
+        "target": "slot-A"
+      },
+      "text": "是的，确认，请继续。"
+    },
+    {
+      "kind": "execute",
+      "revision": 2,
+      "time": "2026-01-12T02:00:40+00:00",
+      "payload": {
+        "action": "reschedule",
+        "at": "2026-01-15T15:00:00+08:00",
+        "target": "slot-A"
+      }
+    }
+  ]
+}

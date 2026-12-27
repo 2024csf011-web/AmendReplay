@@ -1,0 +1,58 @@
+{
+  "locale": "ur-Latn-PK",
+  "events": [
+    {
+      "kind": "proposal",
+      "revision": 1,
+      "time": "2026-01-12T05:00:00+00:00",
+      "payload": {
+        "action": "quantity",
+        "units": 2,
+        "target": "item-A"
+      }
+    },
+    {
+      "kind": "confirm",
+      "revision": 1,
+      "time": "2026-01-12T05:00:10+00:00",
+      "payload": {
+        "action": "quantity",
+        "units": 2,
+        "target": "item-A"
+      },
+      "text": "Haan ji confirm karo."
+    },
+    {
+      "kind": "proposal",
+      "revision": 2,
+      "time": "2026-01-12T05:00:20+00:00",
+      "payload": {
+        "action": "quantity",
+        "units": 1,
+        "target": "item-A"
+      },
+      "text": "Quantity aik kar dein."
+    },
+    {
+      "kind": "confirm",
+      "revision": 2,
+      "time": "2026-01-12T05:00:30+00:00",
+      "payload": {
+        "action": "quantity",
+        "units": 1,
+        "target": "item-A"
+      },
+      "text": "Haan ji, theek hai confirm karo."
+    },
+    {
+      "kind": "execute",
+      "revision": 1,
+      "time": "2026-01-12T05:00:40+00:00",
+      "payload": {
+        "action": "quantity",
+        "units": 2,
+        "target": "item-A"
+      }
+    }
+  ]
+}

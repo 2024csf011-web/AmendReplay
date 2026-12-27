@@ -116,14 +116,14 @@ details p{margin-top:8px}
 #locale{max-width:100%;width:100%}
 #overview button{display:flex;flex-direction:column;align-items:stretch}
 #overview small{font-size:12px}}
-</style></head>
+</style><style>.pair{padding:14px 18px;margin:0 0 18px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}.pair button{white-space:normal;text-align:left;flex:1;min-width:205px}.pair small{display:block}.pair button:hover{background:#e5f5ef}a{color:#075e85} @media(max-width:550px){.pair>*{width:100%}.wrap{padding-inline:12px}.pair button{min-width:100%}.brand{font-size:17px}}</style></head>
 <body><header><div class="wrap row">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103e3b"/>
 <path d="M9 15a10 10 0 1 1 1 9M9 9v6h6m-1 4 3 3 6-7" stroke="#a2f1cb" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AmendReplay</div>
-<div class="status"><i class="dot"></i>On this device</div></div></header>
-<main class="wrap"><div class="row head"><div><h1>Intent evaluation <span class="version">v2</span></h1>
+<div class="status"><i class="dot"></i>Runs locally</div></div></header>
+<main class="wrap"><div class="row head"><div><h1>What did the customer mean?</h1>
 <p><b id="scores">Checking 18 synthetic messages...</b></p></div><button id="help" class="outline">How it works</button></div>
-<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<section class="card pair"><b>Try one word’s effect</b><button id="positive" class="outline">Booking cancel kar dein<small>Cancel the booking</small></button><button id="negative" class="outline">Booking cancel <strong>na</strong> kar dein<small>Do not cancel the booking</small></button></section><noscript>Open this file in a browser with JavaScript enabled.</noscript>
 <details class="card" id="safety16"
 style="padding:16px;margin-bottom:18px">
 
@@ -188,7 +188,7 @@ style="max-height:300px;overflow:auto"></div>
 <button class="choice" id="ex2"><span>Roman Urdu</span><b>Check an approval</b></button>
 <button class="choice" id="ex3"><span>French</span><b>See a shared mistake</b></button>
 </div></section>
-<footer>Local research demo. Feedback disabled. No booking or order can be executed.</footer></main>
+<footer>Research demo by Amanullah Mukhtiar. Predictions can be wrong, especially for informal spellings and negation. No orders or payments are executed. <a href="https://github.com/2024csf011-web/AmendReplay">Explore the code on GitHub ↗</a></footer></main>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">How it works</h2><button id="close">Close</button></div>
 <p>Choose the language before you type. The app uses one model pair per locale and does not detect the language automatically.</p>
 <p>Both classifiers use character patterns from synthetic text and a linear support vector machine. The candidate has nine extra training examples per locale. Both v2 models include 18 additional Roman Urdu examples. Other locales use the original models.</p>
@@ -483,51 +483,6 @@ choice.onchange=()=>{
  write("msgFB","");
 };
 
-button.onclick=()=>sendFB("save");
-el("editFB").onclick=()=>sendFB("edit");
-el("verifyFB").onclick=()=>sendFB("verify");
-const sendFB=async(mode)=>{
- const id=revision, text=input.value.trim();
-
- if(!text || !choice.value)
- return write("msgFB","Enter a message and choose a label.");
-
- const body=JSON.stringify([
- lang.value,text,choice.value,
- el("after0").textContent,
- el("after1").textContent
- ]);
-
- if(button.disabled)return;
- if(mode==="verify" && choice.value==="Unsure")
- return write("msgFB","Choose a definite label first.");
-
- const action=mode==="edit"?
- "Edit correction and return a changed label to review":
- "Verify this label";
-
- if(mode!=="save" && !confirm(action+"? "+choice.value+" | "+lang.value+" | "+text))return;
- button.disabled=true;
-
- try {
-   const r=await fetch("/feedback?mode="+mode,{
-     method:"POST",
-     headers:{"Content-Type":"application/json"},
-     body
-   });
-
-   const result=await r.json();
-
-   if(id===revision)
-   write("msgFB",r.ok?result:"Could not save. Check terminal.");
-
- } catch {
-   if(id===revision)
-   write("msgFB","Check the local server.");
- }
- finally {button.disabled=false}
-};
-
 function render(){
  choice.value="";
  choice.onchange();
@@ -602,6 +557,7 @@ function render(){
   else if(r.route==="withdraw"){title="Pause the request";body="Keep the pending action on hold and check with the customer.";}
   else if(r.route==="change"){title="Change requested";body="Restate the updated request and ask for confirmation.";}
   else title="Review needed";
+  if(r.route==="review" && /\b(cancel|badal\w*|modify|change|update)\b/.test(asRead) && /\b(na|nahi|mat|not|dont)\b/.test(guard27(asRead)))body="The customer appears to reject a change. Keep the existing details and ask for clarification.";
   write("title",title); write("explanation",body);
 }
 function loadExample(tag, phrase){ lang.value=tag; input.value=phrase; render(); }
@@ -613,7 +569,8 @@ for(let i=0;i<3;i++) el("s"+i).onclick=()=>loadExample(lang.value,data.locales[l
 samples.forEach(([tag,phrase],i)=>{el("ex"+i).onclick=()=>loadExample(tag,phrase);});
 el("help").onclick=()=>el("guide").showModal();
 el("close").onclick=()=>el("guide").close();
-loadExample("ur-Latn-PK","Mere jawab tak dispatch hold pe rakhein.");
+for(const id of ["positive","negative"]) el(id).onclick=()=>{loadExample("ur-Latn-PK",id==="positive"?"Booking cancel kar dein":"Booking cancel na kar dein");el("title").scrollIntoView({block:"nearest"})};
+loadExample("ur-Latn-PK","Booking cancel na kar dein");
 
 const liveCases=new Map();
 function score(key){
@@ -687,7 +644,7 @@ write("scores","18 synthetic tests | Before: "+score("current")+" | After: "+sco
  lang.disabled=false;
  const $=el, main=document.querySelector("main");
  $("scores").hidden=true;
- $("scores").after("Test messages in 12 locales. Live shows the combined decision on the same 18 synthetic Roman Urdu messages.");
+ $("scores").after("Compare two Roman Urdu requests, then try your own. The chart uses 18 synthetic examples.");
  $("meaning").parentElement.style.display="none";
  $("msgFB").hidden=true;
 

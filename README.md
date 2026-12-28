@@ -1,18 +1,20 @@
 # AmendReplay
 
-[Try the live demo](https://2024csf011-web.github.io/AmendReplay/) · Compare a request with its negation in your browser. No installation required.
+[Try the live demo](https://amanullah58.github.io/AmendReplay/) · Compare a request with its negation in your browser. No installation required.
 
 **Does a recorded action still match the customer’s latest approval?**
 
 A customer confirms two items, changes the order to one, and confirms again. A shipment recorded against the first approval gets flagged as `OLD_REVISION`. AmendReplay replays the sequence to show where the details diverged.
 
-Built by [Amanullah Mukhtiar](https://github.com/2024csf011-web) · Python · FastAPI · scikit-learn · MySQL
+Built by [Amanullah Mukhtiar](https://github.com/amanullah58) · Python · FastAPI · scikit-learn · MySQL
 
 ## Research paper
 
 [When One Word Reverses a Request: A Paired Diagnostic for Roman Urdu Intent Routing](https://doi.org/10.5281/zenodo.25686560)
 
 Amanullah Mukhtiar · Zenodo preprint · Version R4 · 27 December 2026
+
+[Research page](https://amanullah58.github.io/AmendReplay/research/) · [Full paper (PDF)](https://amanullah58.github.io/AmendReplay/research/Roman-Urdu-Routing-R4-Author.pdf) · [BibTeX](https://amanullah58.github.io/AmendReplay/research/amendreplay-r4.bib)
 
 “Booking cancel karna” means “Cancel the booking.” Add one word and “Booking cancel **na** karna” means “Do not cancel the booking.” The paper uses 30 synthetic pairs like this to test whether the router handles both messages correctly.
 

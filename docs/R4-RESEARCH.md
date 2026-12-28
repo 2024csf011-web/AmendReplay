@@ -27,4 +27,6 @@ Two consenting adult Roman Urdu speakers independently label 62 existing synthet
 
 ## Publication status
 
-Experimental research; human validation and peer review pending. No acceptance or DOI is claimed. ChatGPT assisted with study design, synthetic examples, provisional labels, rules, evaluation code and manuscript drafting.
+Amanullah Mukhtiar published the [R4 preprint](https://doi.org/10.5281/zenodo.25686560) on Zenodo on 27 December 2026. The [research page](https://amanullah58.github.io/AmendReplay/research/) includes the author PDF and citation. Independent human validation and peer review remain pending.
+
+ChatGPT assisted with study design, synthetic examples, provisional labels, rules, evaluation code and manuscript drafting.

@@ -116,10 +116,16 @@ details p{margin-top:8px}
 #locale{max-width:100%;width:100%}
 #overview button{display:flex;flex-direction:column;align-items:stretch}
 #overview small{font-size:12px}}
-</style><style>.pair{padding:14px 18px;margin:0 0 18px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}.pair button{white-space:normal;text-align:left;flex:1;min-width:205px}.pair small{display:block}.pair button:hover{background:#e5f5ef}a{color:#075e85} @media(max-width:550px){.pair>*{width:100%}.wrap{padding-inline:12px}.pair button{min-width:100%}.brand{font-size:17px}}</style></head>
+</style><style>.pair{padding:14px 18px;margin:0 0 18px;display:flex;align-items:center;flex-wrap:wrap;gap:12px}.pair button{white-space:normal;text-align:left;flex:1;min-width:205px}.pair small{display:block}.pair button:hover{background:#e5f5ef}a{color:#075e85} @media(max-width:550px){.pair>*{width:100%}.wrap{padding-inline:12px}.pair button{min-width:100%}.brand{font-size:17px}}
+header .research-link{font-weight:600;font-size:14px;color:white;text-underline-offset:4px;text-decoration-color:#9bd9cc;margin-left:auto;padding:10px 4px}
+header .research-link:hover{color:#a2f1cb}
+@media(min-width:540px){header .research-link{margin-right:15px}}
+@media(max-width:539px){header .research-link{font-size:13px}header .status{display:none}}
+</style></head>
 <body><header><div class="wrap row">
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103e3b"/>
 <path d="M9 15a10 10 0 1 1 1 9M9 9v6h6m-1 4 3 3 6-7" stroke="#a2f1cb" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AmendReplay</div>
+<a class="research-link" href="research/">Research paper ↗</a>
 <div class="status"><i class="dot"></i>Runs locally</div></div></header>
 <main class="wrap"><div class="row head"><div><h1>What did the customer mean?</h1>
 <p><b id="scores">Checking 18 synthetic messages...</b></p></div><button id="help" class="outline">How it works</button></div>
@@ -188,7 +194,7 @@ style="max-height:300px;overflow:auto"></div>
 <button class="choice" id="ex2"><span>Roman Urdu</span><b>Check an approval</b></button>
 <button class="choice" id="ex3"><span>French</span><b>See a shared mistake</b></button>
 </div></section>
-<footer>Research demo by Amanullah Mukhtiar. Predictions can be wrong, especially for informal spellings and negation. No orders or payments are executed. <a href="https://github.com/2024csf011-web/AmendReplay">Explore the code on GitHub ↗</a></footer></main>
+<footer>Research demo by Amanullah Mukhtiar. Predictions can be wrong, especially for informal spellings and negation. No orders or payments are executed. <a href="https://github.com/amanullah58/AmendReplay">Explore the code on GitHub ↗</a></footer></main>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">How it works</h2><button id="close">Close</button></div>
 <p>Choose the language before you type. The app uses one model pair per locale and does not detect the language automatically.</p>
 <p>Both classifiers use character patterns from synthetic text and a linear support vector machine. The candidate has nine extra training examples per locale. Both v2 models include 18 additional Roman Urdu examples. Other locales use the original models.</p>
